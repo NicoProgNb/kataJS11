@@ -15,21 +15,21 @@ export function listerLibelles(objets) {
 
 // ─── 2 ─── Renvoie les objets dont le statut correspond à celui demandé.
 export function filtrerParStatut(objets, statut) {
-   return objets.filter((objet) => objet.statut === statut)
+   return objets.filter((objet) => objet.statut === statut);
 }
 
 
 // ─── 3 ─── Renvoie l'objet qui porte cet id.
 //           S'il n'existe pas, renvoie null.
 export function trouverParId(objets, id) {
-   return objets.find((objet) => objet.id === id) ?? null
+   return objets.find((objet) => objet.id === id) ?? null;
 }
 
 
 // ─── 4 ─── Renvoie le poids total de tous les objets, arrondi à une décimale.
 export function poidsTotal(objets) {
-   const total = objets.reduce((somme, objet) => somme + objet.poidsKg, 0)
-  return Math.round(total * 10) / 10
+   const total = objets.reduce((somme, objet) => somme + objet.poidsKg, 0);
+   return Math.round(total * 10) / 10;
 }
 
 
@@ -37,16 +37,16 @@ export function poidsTotal(objets) {
 //                 Forme attendue : { en_rayon: 3, vendu: 3, ... }
 export function compterParStatut(objets) {
    return objets.reduce((compte, objet) => {
-    compte[objet.statut] = (compte[objet.statut] ?? 0) + 1
-    return compte
-  }, {})
+      compte[objet.statut] = (compte[objet.statut] ?? 0) + 1;
+      return compte;
+   }, {})
 }
 
 
 // ─── BONUS B ─── Renvoie les objets triés du plus cher au moins cher,
 //                 SANS modifier le tableau d'origine.
 export function trierParPrix(objets) {
-
+   return [...objets].sort((a, b) => b.prix - a.prix);
 }
 
 
@@ -60,4 +60,4 @@ export function trierParPrix(objets) {
 
 // COMMENTAIRES :
 // 
-// La question bonus A m'a posé soucis dans sa compréhension et donc dans sa mise en place. Elle est très proche de la fonction 4 et je pense que je pourrai me permettre plus de pratique liée à array.reduce(). 
+// La question bonus A m'a posé soucis dans sa compréhension et donc dans sa mise en place. Elle est très proche de la fonction 4 et je pense que je pourrai me permettre de pratiquer plus la méthode array.reduce(). 
