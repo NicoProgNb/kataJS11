@@ -22,7 +22,7 @@ export function filtrerParStatut(objets, statut) {
 // ─── 3 ─── Renvoie l'objet qui porte cet id.
 //           S'il n'existe pas, renvoie null.
 export function trouverParId(objets, id) {
-
+   return objets.find((objet) => objet.id === id) ?? null
 }
 
 
