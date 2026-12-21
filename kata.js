@@ -15,7 +15,7 @@ export function listerLibelles(objets) {
 
 // ─── 2 ─── Renvoie les objets dont le statut correspond à celui demandé.
 export function filtrerParStatut(objets, statut) {
-
+   return objets.filter((objet) => objet.statut === statut)
 }
 
 
