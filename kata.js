@@ -36,7 +36,10 @@ export function poidsTotal(objets) {
 // ─── BONUS A ─── Renvoie un objet qui compte les objets par statut.
 //                 Forme attendue : { en_rayon: 3, vendu: 3, ... }
 export function compterParStatut(objets) {
-
+   return objets.reduce((compte, objet) => {
+    compte[objet.statut] = (compte[objet.statut] ?? 0) + 1
+    return compte
+  }, {})
 }
 
 
@@ -45,3 +48,16 @@ export function compterParStatut(objets) {
 export function trierParPrix(objets) {
 
 }
+
+
+// QUESTION : 
+// 
+// "Regarde les fonctions 2 et 3.
+// > Quand rien ne correspond, l'une renvoie un tableau vide et l'autre renvoie null."
+
+// Si aucun objet n'a le statut recherché, [] correspond à une réponse vrai et utilisable.
+// Si aucun objet ne correspont à l'id demandé, la ressource n'existe pas. null peut servir dans un msg d'erreur que l'on créera. 
+
+// COMMENTAIRES :
+// 
+// La question bonus A m'a posé soucis dans sa compréhension et donc dans sa mise en place. Elle est très proche de la fonction 4 et je pense que je pourrai me permettre plus de pratique liée à array.reduce(). 
